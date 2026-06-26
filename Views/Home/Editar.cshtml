@@ -1,0 +1,47 @@
+@model MixologyHub.Models.Coctel
+@{
+    ViewData["Title"] = "Editar Coctel - MixologyHub";
+}
+
+<div class="min-h-screen bg-gray-900 text-white py-12 px-6">
+    <div class="max-w-2xl mx-auto bg-gray-800 rounded-3xl p-8 shadow-2xl border border-gray-700">
+        
+        <h2 class="text-3xl font-extrabold text-amber-400 mb-2 tracking-wide">✏️ Editar Coctel</h2>
+        <p class="text-gray-400 mb-8 text-sm">Modifica los detalles del registro #@Model.Id</p>
+
+        <form asp-action="Editar" method="post" class="space-y-6">
+            
+            <input type="hidden" asp-for="Id" />
+
+            <div>
+                <label asp-for="Nombre" class="block text-sm font-semibold text-gray-300 mb-2">Nombre del Coctel</label>
+                <input asp-for="Nombre" class="w-full bg-gray-900 border border-gray-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-amber-400 transition" />
+            </div>
+
+            <div>
+                <label asp-for="Description" class="block text-sm font-semibold text-gray-300 mb-2">Descripción / Receta</label>
+                <textarea asp-for="Description" rows="4" class="w-full bg-gray-900 border border-gray-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-amber-400 transition"></textarea>
+            </div>
+
+            <div>
+                <label asp-for="ImagenURL" class="block text-sm font-semibold text-gray-300 mb-2">URL de la Imagen</label>
+                <input asp-for="ImagenURL" class="w-full bg-gray-900 border border-gray-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-amber-400 transition" />
+            </div>
+
+            <div class="flex items-center gap-3 bg-gray-900/50 p-4 rounded-xl border border-gray-700/50">
+                <input asp-for="LlevaAlcohol" id="LlevaAlcohol" type="checkbox" class="w-5 h-5 accent-amber-400 rounded cursor-pointer" />
+                <label for="LlevaAlcohol" class="text-sm font-medium text-gray-300 cursor-pointer select-none">¿Este coctel contiene alcohol?</label>
+            </div>
+
+            <div class="flex gap-4 pt-4">
+                <a href="/Home/Index" class="flex-1 text-center py-3.5 bg-gray-700 hover:bg-gray-600 text-white font-bold rounded-xl transition duration-200">
+                    Cancelar
+                </a>
+                <button type="submit" class="flex-1 py-3.5 bg-amber-500 hover:bg-amber-600 text-gray-950 font-bold rounded-xl transition duration-200 shadow-md">
+                    Guardar Cambios
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>

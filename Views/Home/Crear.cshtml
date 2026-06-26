@@ -1,0 +1,46 @@
+@model MixologyHub.Models.Coctel
+@{
+    ViewData["Title"] = "Agregar Coctel";
+}
+
+<div class="min-h-screen bg-gray-900 text-white py-10 px-4 flex justify-center items-center">
+    <form asp-action="Crear" method="post" class="bg-gray-800 p-8 rounded-2xl shadow-2xl border border-gray-700 w-full max-w-md">
+        
+        <h2 class="text-3xl font-extrabold text-amber-400 mb-6 text-center tracking-wide">
+            📝 Registrar Coctel
+        </h2>
+        
+        <p class="text-gray-400 text-sm text-center mb-6">
+            Introduce los datos para agregar una nueva bebida a la barra de MixologyHub.
+        </p>
+
+        <div class="mb-4">
+            <label class="block text-amber-400 text-sm font-bold mb-2">Nombre del Coctel</label>
+            <input asp-for="Nombre" type="text" class="w-full bg-gray-700 border border-gray-600 rounded-xl px-4 py-2 text-white focus:outline-none focus:border-amber-400" placeholder="Ej. Margarita" />
+            <span asp-validation-for="Nombre" class="text-red-500 text-sm font-semibold"></span>
+        </div>
+
+        <div class="mb-4">
+            <label class="block text-amber-400 text-sm font-bold mb-2">Descripción</label>
+            <textarea asp-for="Description" class="w-full bg-gray-700 border border-gray-600 rounded-xl px-4 py-2 text-white focus:outline-none focus:border-amber-400 h-24 resize-none" placeholder="Ej. Refrescante coctel con menta y ron..."></textarea>
+            <span asp-validation-for="Description" class="text-red-500 text-sm font-semibold"></span>
+        </div>
+
+        <div class="mb-4">
+            <label class="block text-amber-400 text-sm font-bold mb-2">Enlace de la Imagen (URL)</label>
+            <input asp-for="ImagenURL" type="text" class="w-full bg-gray-700 border border-gray-600 rounded-xl px-4 py-2 text-white focus:outline-none focus:border-amber-400" placeholder="https://..." />
+            <span asp-validation-for="ImagenURL" class="text-red-500 text-sm font-semibold"></span>
+        </div>
+
+        <div class="mb-6 flex items-center gap-3">
+            <input asp-for="LlevaAlcohol" type="checkbox" id="LlevaAlcohol" class="w-5 h-5 accent-amber-400 rounded cursor-pointer" />
+            <label for="LlevaAlcohol" class="text-amber-400 text-sm font-bold cursor-pointer">¿Contiene alcohol?</label>
+            <span asp-validation-for="LlevaAlcohol" class="text-red-500 text-sm font-semibold"></span>
+        </div>
+
+        <button type="submit" class="w-full py-3 bg-amber-500 hover:bg-amber-600 text-gray-950 font-bold rounded-xl transition duration-200 shadow-md">
+            Guardar Coctel
+        </button>
+
+    </form>
+</div>

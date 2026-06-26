@@ -1,0 +1,71 @@
+﻿@model List<MixologyHub.Models.Coctel>
+@{
+    ViewData["Title"] = "Inicio - MixologyHub";
+}
+
+<div class="min-h-screen bg-gray-900 text-white py-10 px-6">
+    <div class="max-w-6xl mx-auto">
+        
+        <div class="flex justify-between items-center">
+            <div>
+                <h1 class="text-4xl font-extrabold text-amber-400 tracking-wide">🍸 MixologyHub</h1>
+                <p class="text-gray-400 mt-2">Tu rincón de coctelería digital</p>
+            </div>
+            <a href="/Home/Crear" class="px-5 py-3 bg-amber-500 hover:bg-amber-600 text-gray-950 font-bold rounded-xl transition duration-200 shadow-md">
+                + Agregar Coctel
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 ">
+            @if (Model != null && Model.Count > 0)
+            {
+                @foreach (var coctel in Model)
+                {
+                    <div class="bg-gray-800 rounded-2xl overflow-hidden shadow-xl border border-gray-700 hover:border-amber-400/50 transition duration-300 flex flex-col justify-between transition duration-500 hover:scale-105">
+                        <div>
+                            <img src="@(string.IsNullOrEmpty(coctel.ImagenURL) ? "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=500" : coctel.ImagenURL)" 
+                                 alt="@coctel.Nombre" 
+                                 class="w-full h-48 object-cover object-center" />
+                            
+                            <div class="p-6">
+                                <div class="flex justify-between items-start mb-3">
+                                    <h3 class="text-xl font-bold text-white tracking-wide">@coctel.Nombre</h3>
+                                    
+                                    <span class="px-2.5 py-1 text-xs font-bold rounded-full @(coctel.LlevaAlcohol ? "bg-red-500/10 text-red-400 border border-red-500/20" : "bg-green-500/10 text-green-400 border border-green-500/20")">
+                                        @(coctel.LlevaAlcohol ? "Con Alcohol" : "Sin Alcohol")
+                                    </span>
+                                </div>
+                                <p class="text-gray-400 text-sm leading-relaxed mb-4">@coctel.Description</p>
+                                                                
+                                <div class="flex justify-between items-center gap-4 mt-auto pt-4 border-t border-gray-700/50">
+                                    
+                                    <a href="/Home/Detalle/@coctel.Id" class="flex-1 text-center py-2 bg-amber-500/10 hover:bg-amber-500 text-amber-400 hover:text-gray-950 font-bold text-sm rounded-xl transition duration-200 border border-amber-500/20">
+                                        👁️ Ver Receta
+                                    </a>
+                                    
+                                    <a href="/Home/Editar/@coctel.Id" class="p-2 bg-blue-500/10 hover:bg-blue-500 text-blue-400 hover:text-white rounded-xl transition duration-200 border border-blue-500/20" title="Editar">
+        ✏️
+                                    </a>
+                                    
+                                    <form action="/Home/Eliminar/@coctel.Id" method="post" onsubmit="return confirm('¿Seguro que quieres borrar este coctel?');">
+                                        <button type="submit" class="p-2 bg-red-500/10 hover:bg-red-500 text-red-400 hover:text-white rounded-xl transition duration-200 border border-red-500/20">
+                                            🗑️
+                                        </button>
+                                    </form>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="col-span-full text-center transition duration-500 hover:scale-105 py-12">
+                    <p class="text-gray-500 text-lg">No hay cocteles registrados en la barra todavía.</p>
+                </div>
+            }
+        </div>
+
+    </div>
+</div>
